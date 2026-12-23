@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd43b">
+  <meta name="description" content="Contact BrightSteps Academy, pick a tour time slot, or view directions to our Sunshine Lane campus.">
+  <title>Contact &amp; School Tours — BrightSteps Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="BrightSteps Academy home">
+          <span class="brand-mark"><i class="fa-solid fa-shapes"></i></span>
+          <span>bright<span>steps</span><small>little minds, big futures</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link" href="index.html">Home</a>
+          <div class="nav-item-dropdown">
+            <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false">About <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="nav-dropdown-menu">
+              <a href="about.html"><i class="fa-solid fa-book-open"></i> Our Story</a>
+              <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Our Educators</a>
+              <a href="events.html"><i class="fa-solid fa-calendar-days"></i> Events &amp; Gallery</a>
+            </div>
+          </div>
+          <div class="nav-item-dropdown">
+            <button class="nav-link nav-dropdown-trigger" type="button" aria-expanded="false">Programs <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="nav-dropdown-menu">
+              <a href="programs.html"><i class="fa-solid fa-puzzle-piece"></i> Age Programs (2–6)</a>
+              <a href="curriculum.html"><i class="fa-solid fa-sun"></i> Curriculum &amp; Daily Life</a>
+            </div>
+          </div>
+          <a class="nav-link" href="admissions.html">Admissions</a>
+          <a class="nav-link" href="stories.html">Stories</a>
+          <a class="nav-link active" aria-current="page" href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-contact-btn" href="#contact-form" aria-label="Contact us" title="Contact us"><i class="fa-solid fa-phone"></i></a>
+          <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-hero page-hero-contact">
+        <div class="container">
+          <div class="page-hero-copy">
+            <span class="eyebrow"><i class="fa-solid fa-paper-plane"></i> We’d love to hear from you</span>
+            <h1>Come say<br><em>a little hello.</em></h1>
+            <p>Questions, a private morning tour, or just curious about our classrooms? Our friendly team is only a note away.</p>
+            <div class="breadcrumbs"><a href="index.html">Home</a><i class="fa-solid fa-angle-right"></i><span>Contact</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-pad" id="contact-form">
+        <div class="container contact-layout">
+          <div class="contact-info reveal">
+            <span class="eyebrow"><i class="fa-solid fa-heart"></i> Let’s get in touch</span>
+            <h2>There’s always<br><em>room to say hello.</em></h2>
+            <p>We’re happy to answer questions, walk through classroom availability, or help you schedule your first visit.</p>
+            <a class="contact-detail" href="tel:+15550148200"><span><i class="fa-solid fa-phone"></i></span><span><small>Give us a call</small><b>(555) 014-8200</b></span></a>
+            <a class="contact-detail" href="mailto:hello@brightsteps.school"><span><i class="fa-solid fa-envelope"></i></span><span><small>Send us a note</small><b>hello@brightsteps.school</b></span></a>
+            <div class="contact-detail"><span><i class="fa-solid fa-location-dot"></i></span><span><small>Come find us</small><b>24 Sunshine Lane<br>Your City, ST 12345</b></span></div>
+            <div class="visit-hours">
+              <b>Our doors are open</b>
+              <span>Monday – Friday · 7:30 am – 5:30 pm</span>
+              <button class="button button-soft js-copy-address" type="button" style="margin-top: 12px; width: fit-content;"><i class="fa-solid fa-copy"></i> Copy campus address</button>
+            </div>
+          </div>
+
+          <form class="contact-form reveal" id="main-contact-form">
+            <span class="eyebrow"><i class="fa-solid fa-message"></i> Tour &amp; Inquiry Request</span>
+            <h2>What can we help with?</h2>
+            <div class="form-row">
+              <label>Your name<input name="name" type="text" autocomplete="name" placeholder="Your full name" required></label>
+              <label>Email address<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+            </div>
+            <div class="form-row">
+              <label>Program of interest
+                <select name="program" id="contact-program-select" required>
+                  <option value="" disabled selected>Choose a program</option>
+                  <option value="Tiny Explorers">Tiny Explorers (Ages 2–3)</option>
+                  <option value="Curious Cubs">Curious Cubs (Ages 3–4)</option>
+                  <option value="Ready Rockets">Ready Rockets (Ages 4–5)</option>
+                  <option value="Bright Beginnings">Bright Beginnings (Ages 5–6)</option>
+                  <option value="General Question">General Question</option>
+                </select>
+              </label>
+              <label>Preferred tour day
+                <input name="tourDate" id="contact-tour-date" type="date">
+              </label>
+            </div>
+            <label>Preferred tour time slot
+              <div class="slot-pills" role="group" aria-label="Tour time slot">
+                <button class="slot-pill active" type="button" data-slot="9:30 AM">9:30 AM (Morning Circle)</button>
+                <button class="slot-pill" type="button" data-slot="11:00 AM">11:00 AM (Atelier &amp; Garden)</button>
+                <button class="slot-pill" type="button" data-slot="3:30 PM">3:30 PM (Quiet Walkthrough)</button>
+              </div>
+              <input type="hidden" name="slot" id="contact-slot-input" value="9:30 AM">
+            </label>
+            <label>Your message<textarea name="message" rows="4" placeholder="Tell us about your child’s age and any questions you have..." required></textarea></label>
+            <button class="button button-dark" type="submit">Send request <i class="fa-solid fa-arrow-right"></i></button>
+            <p class="contact-form-message" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="container">
+        <div class="map-card">
+          <div class="map-art">
+            <span class="map-road road-one"></span>
+            <span class="map-road road-two"></span>
+            <span class="map-park"><i class="fa-solid fa-tree"></i><i class="fa-solid fa-tree"></i><i class="fa-solid fa-tree"></i></span>
+            <span class="map-pin"><i class="fa-solid fa-location-dot"></i></span>
+            <span class="map-label">BrightSteps Academy</span>
+          </div>
+          <div class="map-caption">
+            <span><i class="fa-solid fa-map-location-dot"></i> 24 Sunshine Lane, Your City · Free stroller-friendly visitor parking</span>
+            <a class="text-link" href="https://maps.google.com/?q=24+Sunshine+Lane" target="_blank" rel="noreferrer">Get directions <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHAT TO EXPECT ON YOUR TOUR + DIRECT WHATSAPP HELP -->
+      <section class="section-pad section-bg-cream">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><span class="eyebrow"><i class="fa-solid fa-shoe-prints"></i> Your 30-minute visit</span><h2>What happens during<br><em>a school tour.</em></h2></div>
+            <p>Relaxed, child-friendly, and designed around your questions.</p>
+          </div>
+          <div class="steps-grid" style="margin-bottom: 36px;">
+            <article class="step-card reveal"><span class="step-number">01</span><span class="step-icon"><i class="fa-solid fa-mug-hot"></i></span><h3>Warm Welcome</h3><p>Meet our director in the garden lounge while your child explores our wooden arrival table.</p></article>
+            <article class="step-card reveal"><span class="step-number">02</span><span class="step-icon"><i class="fa-solid fa-eye"></i></span><h3>Classroom Walk</h3><p>Peek into age-matched rooms, the Sunlit Art Atelier, and our raised-bed courtyard garden.</p></article>
+            <article class="step-card reveal"><span class="step-number">03</span><span class="step-icon"><i class="fa-solid fa-calendar-check"></i></span><h3>Plan &amp; Questions</h3><p>Review open spots, schedule options, and tuition plans—with zero pressure to decide on the spot.</p></article>
+          </div>
+          <div class="info-banner-bar reveal">
+            <div>
+              <span class="eyebrow" style="color:var(--yellow);">Instant Support</span>
+              <h3>Need a quick answer right now?</h3>
+              <p>Reach our Admissions Desk instantly by phone or WhatsApp Mon–Fri, 7:30 AM – 5:30 PM.</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <a class="button button-yellow" href="https://wa.me/15550148200?text=Hi%20BrightSteps%20Academy!%20I%20would%20like%20to%20schedule%20a%20school%20tour." target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+              <a class="button button-outline" href="tel:+15550148200"><i class="fa-solid fa-phone"></i> Call (555) 014-8200</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAMPUS DEPARTMENT DIRECTORY -->
+      <section class="section-pad">
+        <div class="container">
+          <div class="section-heading reveal">
+            <div><span class="eyebrow"><i class="fa-solid fa-address-book"></i> Direct contacts</span><h2>Reach the right<br><em>team member fast.</em></h2></div>
+            <p>Have a specific question about enrollment, allergies, or tuition? Email the dedicated desk directly.</p>
+          </div>
+          <div class="pillars-grid">
+            <article class="pillar-card"><span class="mission-icon"><i class="fa-solid fa-door-open"></i></span><h3>Admissions Desk</h3><p>Campus tours, waitlists, and age-group placements.<br><br><strong>admissions@brightsteps.school</strong></p></article>
+            <article class="pillar-card"><span class="mission-icon" style="background:var(--blue);"><i class="fa-solid fa-user-tie"></i></span><h3>Director’s Office</h3><p>Curriculum questions, parent council, and feedback.<br><br><strong>director@brightsteps.school</strong></p></article>
+            <article class="pillar-card"><span class="mission-icon" style="background:var(--green);"><i class="fa-solid fa-notes-medical"></i></span><h3>Health &amp; Allergies</h3><p>Immunization records, dietary plans, and epi-pen forms.<br><br><strong>wellness@brightsteps.school</strong></p></article>
+            <article class="pillar-card"><span class="mission-icon" style="background:var(--peach);"><i class="fa-solid fa-file-invoice-dollar"></i></span><h3>Tuition &amp; FSA</h3><p>Monthly billing, sibling discounts, and tax statements.<br><br><strong>billing@brightsteps.school</strong></p></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-shapes"></i></span><span>bright<span>steps</span><small>little minds, big futures</small></span></a><p>A joyful start for curious little minds ages 2–6. Come grow with us.</p><div class="footer-social"><a href="contact.html" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a><a href="contact.html" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a><a href="contact.html" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a></div></div>
+          <div class="footer-column"><h3>Academy</h3><a href="about.html">Our story</a><a href="teachers.html">Our educators</a><a href="events.html">Events &amp; gallery</a><a href="stories.html">Family stories</a></div>
+          <div class="footer-column"><h3>Learning</h3><a href="programs.html">Age programs</a><a href="curriculum.html">Curriculum &amp; daily life</a><a href="admissions.html">Admissions &amp; tuition</a><a href="contact.html">Book a tour</a></div>
+          <div class="footer-column"><h3>Say hello</h3><a href="tel:+15550148200">(555) 014-8200</a><a href="mailto:hello@brightsteps.school">hello@brightsteps.school</a><span>24 Sunshine Lane<br>Your City, ST 12345</span></div>
+          <div class="footer-column hours"><h3>Come visit</h3><span>Monday – Friday<br>7:30 am – 5:30 pm</span><a class="text-link" href="#contact-form">Send us a message <i class="fa-solid fa-arrow-right"></i></a></div>
+        </div>
+        <div class="footer-bottom"><span>© 2026 BrightSteps Academy. Made with <i class="fa-solid fa-heart"></i> for little learners.</span><a href="#">Back to top ↑</a></div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="floating-actions" aria-label="Quick contact and navigation">
+    <button class="float-btn back-to-top" type="button" aria-label="Back to top" data-tooltip="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+    <a class="float-btn float-call" href="tel:+15550148200" aria-label="Call BrightSteps Academy" data-tooltip="Call (555) 014-8200"><i class="fa-solid fa-phone"></i></a>
+    <a class="float-btn float-whatsapp" href="https://wa.me/15550148200?text=Hi%20BrightSteps%20Academy!%20I%20would%20like%20to%20book%20a%20school%20tour." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" data-tooltip="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
