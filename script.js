@@ -96,11 +96,11 @@ if (menuButton) {
       <button class="button button-yellow js-drawer-tour-btn" type="button" style="width:100%;">
         <i class="fa-solid fa-calendar-check"></i> Book a School Tour
       </button>
-      <a class="button button-dark" href="https://wa.me/15550148200?text=Hi%20BrightSteps%20Academy!%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" style="width:100%;">
+      <a class="button button-dark" href="https://wa.me/919192000000?text=Hi%20BrightSteps%20Academy!%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" style="width:100%;">
         <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
       </a>
       <small style="color:var(--muted);text-align:center;font-size:11.5px;margin-top:4px;">
-        Mon–Fri · 7:30 am – 5:30 pm · (555) 014-8200
+        Mon–Fri · 7:30 am – 5:30 pm · +91 91920 00000
       </small>
     </div>
   `;
@@ -524,7 +524,7 @@ function openQuickTourModal() {
         <span class="mission-icon" style="margin:0 auto 16px;width:60px;height:60px;font-size:24px;"><i class="fa-solid fa-check"></i></span>
         <h2 style="margin:0 0 10px;font:800 30px var(--display);">Tour Request Saved!</h2>
         <p style="color:var(--muted);font-size:14px;line-height:1.7;">Thank you, <strong>${name}</strong>! Your preview tour for <strong>${prog}</strong> on <strong>${date}</strong> (${time}) has been logged.</p>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:22px;">For immediate confirmation, call us at (555) 014-8200 or email hello@brightsteps.school.</p>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:22px;">For immediate confirmation, call us at +91 91920 00000 or email hello@brightsteps.school.</p>
         <button class="button button-dark js-close-inner-modal" type="button">Done</button>
       </div>
     `);
@@ -952,7 +952,7 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
     const date = data.get("tourDate");
     const msgEl = form.querySelector(".contact-form-message");
     if (msgEl) {
-      msgEl.textContent = `Thanks, ${name}! Request logged for ${prog}${date ? ` on ${date}` : ""} (${slot}). For immediate help, call (555) 014-8200.`;
+      msgEl.textContent = `Thanks, ${name}! Request logged for ${prog}${date ? ` on ${date}` : ""} (${slot}). For immediate help, call +91 91920 00000.`;
     }
     showToast("Inquiry saved! Our team will reach out shortly.");
     form.reset();
