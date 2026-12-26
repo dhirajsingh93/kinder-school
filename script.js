@@ -84,6 +84,8 @@ if (menuButton) {
     <nav class="quick-drawer-links" aria-label="All pages">
       <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
       <a href="about.html"><i class="fa-solid fa-book-open"></i> Our Story</a>
+      <a href="leadership.html"><i class="fa-solid fa-user-tie"></i> Chairman, Director &amp; Manager</a>
+      <a href="vision-mission.html"><i class="fa-solid fa-bullseye"></i> Vision &amp; Mission</a>
       <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Our Educators</a>
       <a href="programs.html"><i class="fa-solid fa-puzzle-piece"></i> Age Programs (2–6)</a>
       <a href="curriculum.html"><i class="fa-solid fa-sun"></i> Curriculum &amp; Daily Life</a>
@@ -860,6 +862,53 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
       safeStorageSet(STORAGE_KEY, saved);
       applyState(btn, saved[id]);
       showToast(saved[id] ? "RSVP saved! We look forward to seeing you." : "RSVP removed.");
+    });
+  });
+})();
+
+/* =========================================================
+   HOME PAGE: 5-SECOND AGE & TUITION PLANNER
+   ========================================================= */
+(function initHomeQuickPlanner() {
+  const wrap = document.getElementById("home-quick-planner");
+  if (!wrap) return;
+
+  const pills = [...wrap.querySelectorAll(".quick-age-pill")];
+  const metaEl = document.getElementById("quick-age-meta");
+  const titleEl = document.getElementById("quick-age-title");
+  const descEl = document.getElementById("quick-age-desc");
+
+  const PLANS = {
+    tiny: {
+      meta: "Ratio 1 : 5 · Half or Full Day",
+      title: "Tiny Explorers",
+      desc: "Gentle sensory routines, early friendships, and loving care. Full-day plans start at $1,180/mo with meals included."
+    },
+    cubs: {
+      meta: "Ratio 1 : 6 · Half or Full Day",
+      title: "Curious Cubs",
+      desc: "Daily watercolor, clay, and dramatic-play studios for ages 3–4. Full-day plans start at $1,120/mo with meals included."
+    },
+    rockets: {
+      meta: "Ratio 1 : 7 · Full or Extended Day",
+      title: "Ready Rockets",
+      desc: "Hands-on STEM projects, phonics games, and garden science for ages 4–5. Full-day plans start at $1,060/mo."
+    },
+    beginnings: {
+      meta: "Ratio 1 : 8 · Full or Extended Day",
+      title: "Bright Beginnings",
+      desc: "Small-group reading, math ateliers, and joyful kindergarten readiness for ages 5–6. Full-day plans start at $1,040/mo."
+    }
+  };
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      pills.forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      const plan = PLANS[pill.dataset.quickAge] || PLANS.tiny;
+      if (metaEl) metaEl.textContent = plan.meta;
+      if (titleEl) titleEl.textContent = plan.title;
+      if (descEl) descEl.textContent = plan.desc;
     });
   });
 })();
