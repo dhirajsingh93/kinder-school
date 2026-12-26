@@ -45,16 +45,6 @@ function showToast(message) {
 /* =========================================================
    HEADER, DROPDOWNS, SCROLL PROGRESS & BACK TO TOP
    ========================================================= */
-function syncLeadershipHashHighlight() {
-  if (!window.location.pathname.endsWith("leadership.html")) return;
-  const hash = window.location.hash || "#chairman";
-  document.querySelectorAll('.nav-dropdown-menu a[href^="leadership.html#"]').forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `leadership.html${hash}`);
-  });
-}
-window.addEventListener("hashchange", syncLeadershipHashHighlight);
-syncLeadershipHashHighlight();
-
 const siteHeader = document.querySelector(".site-header");
 const scrollProgress = document.querySelector(".scroll-progress");
 const backToTopBtn = document.querySelector(".back-to-top");
@@ -94,7 +84,9 @@ if (menuButton) {
     <nav class="quick-drawer-links" aria-label="All pages">
       <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
       <a href="about.html"><i class="fa-solid fa-book-open"></i> Our Story</a>
-      <a href="leadership.html"><i class="fa-solid fa-user-tie"></i> Chairman, Director &amp; Manager</a>
+      <a href="chairman.html"><i class="fa-solid fa-landmark"></i> Chairman’s Desk</a>
+      <a href="director.html"><i class="fa-solid fa-compass"></i> Director’s Desk</a>
+      <a href="manager.html"><i class="fa-solid fa-clipboard-check"></i> Manager’s Desk</a>
       <a href="vision-mission.html"><i class="fa-solid fa-bullseye"></i> Vision &amp; Mission</a>
       <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Our Educators</a>
       <a href="programs.html"><i class="fa-solid fa-puzzle-piece"></i> Age Programs (2–6)</a>
