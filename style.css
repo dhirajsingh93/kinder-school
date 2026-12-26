@@ -2349,18 +2349,26 @@ h2 em {
   font-size: 21px;
   box-shadow: 0 10px 26px rgba(17, 21, 42, 0.24);
   cursor: pointer;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.5s ease, box-shadow 0.5s ease, background 0.4s ease;
+}
+.float-btn i {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.5s ease;
 }
 .float-btn:hover {
-  transform: translateY(-3px) scale(1.06);
+  transform: translateY(-2px) scale(1.04);
   box-shadow: 0 14px 32px rgba(17, 21, 42, 0.3);
+}
+.float-btn:hover i {
+  transform: scale(1.06);
 }
 .float-btn::before {
   content: attr(data-tooltip);
   position: absolute;
-  right: 62px;
+  right: 64px;
   top: 50%;
-  transform: translateY(-50%) translateX(6px);
+  transform: translateY(-50%) translateX(8px);
   padding: 7px 12px;
   border-radius: 10px;
   background: var(--ink);
@@ -2371,28 +2379,43 @@ h2 em {
   opacity: 0;
   pointer-events: none;
   box-shadow: var(--shadow-sm);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 .float-btn:hover::before {
   opacity: 1;
   transform: translateY(-50%) translateX(0);
 }
 .float-whatsapp {
-  background: #25d366;
+  background: linear-gradient(145deg, #2be371 0%, #20bd5a 100%);
   color: #fff;
+  box-shadow: 0 10px 26px rgba(37, 211, 102, 0.3);
+}
+.float-whatsapp:hover {
+  box-shadow: 0 14px 32px rgba(37, 211, 102, 0.42);
+}
+.float-whatsapp:hover i {
+  transform: scale(1.08);
 }
 .float-whatsapp::after {
   content: "";
   position: absolute;
-  inset: -4px;
+  inset: 0;
+  z-index: 0;
   border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.55);
-  animation: waPulse 2.2s ease-out infinite;
+  background: rgba(37, 211, 102, 0.28);
+  animation: waPulse 14s ease-in-out infinite;
   pointer-events: none;
+  will-change: transform, opacity;
+}
+.float-whatsapp:hover::after {
+  opacity: 0;
+  animation: none;
 }
 @keyframes waPulse {
-  0% { transform: scale(0.96); opacity: 0.9; }
-  100% { transform: scale(1.32); opacity: 0; }
+  0% { transform: scale(1); opacity: 0; }
+  40% { opacity: 0.28; }
+  90% { transform: scale(1.26); opacity: 0; }
+  100% { transform: scale(1.26); opacity: 0; }
 }
 .float-call {
   background: var(--ink);
