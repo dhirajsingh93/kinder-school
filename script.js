@@ -45,6 +45,16 @@ function showToast(message) {
 /* =========================================================
    HEADER, DROPDOWNS, SCROLL PROGRESS & BACK TO TOP
    ========================================================= */
+function syncLeadershipHashHighlight() {
+  if (!window.location.pathname.endsWith("leadership.html")) return;
+  const hash = window.location.hash || "#chairman";
+  document.querySelectorAll('.nav-dropdown-menu a[href^="leadership.html#"]').forEach((link) => {
+    link.classList.toggle("active", link.getAttribute("href") === `leadership.html${hash}`);
+  });
+}
+window.addEventListener("hashchange", syncLeadershipHashHighlight);
+syncLeadershipHashHighlight();
+
 const siteHeader = document.querySelector(".site-header");
 const scrollProgress = document.querySelector(".scroll-progress");
 const backToTopBtn = document.querySelector(".back-to-top");
@@ -631,11 +641,29 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
     });
     const list = document.querySelector(`[data-filter-list="${group}"]`);
     if (!list) return;
+    const query = group === "teachers"
+      ? (document.getElementById("teacher-search")?.value || "").trim().toLowerCase()
+      : "";
     [...list.children].forEach((item) => {
       const cat = item.dataset.category || "";
-      const show = filter === "all" || cat === "all" || cat.split(" ").includes(filter);
-      item.classList.toggle("is-hidden", !show);
+      const catMatch = filter === "all" || cat === "all" || cat.split(" ").includes(filter);
+      const textMatch = !query || item.textContent.toLowerCase().includes(query);
+      item.classList.toggle("is-hidden", !(catMatch && textMatch));
     });
+  });
+});
+
+// Teachers live search input
+document.getElementById("teacher-search")?.addEventListener("input", (e) => {
+  const query = e.target.value.trim().toLowerCase();
+  const activeFilter = document.querySelector('[data-filter-group="teachers"].active')?.dataset.filter || "all";
+  const list = document.querySelector('[data-filter-list="teachers"]');
+  if (!list) return;
+  [...list.children].forEach((item) => {
+    const cat = item.dataset.category || "";
+    const catMatch = activeFilter === "all" || cat.split(" ").includes(activeFilter);
+    const textMatch = !query || item.textContent.toLowerCase().includes(query);
+    item.classList.toggle("is-hidden", !(catMatch && textMatch));
   });
 });
 
@@ -781,26 +809,47 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
   const progEl = document.getElementById("tuition-program");
   const schedEl = document.getElementById("tuition-schedule");
   const daysEl = document.getElementById("tuition-days");
+  const billEl = document.getElementById("tuition-billing");
   const sibEl = document.getElementById("tuition-sibling");
   const totalEl = document.getElementById("tuition-total");
   const breakEl = document.getElementById("tuition-breakdown");
 
   function updateTuition() {
     if (!progEl || !totalEl) return;
-    const base = parseFloat(progEl.value) || 1100;
+    const base = parseFloat(progEl.value) || 12500;
     const schedMult = parseFloat(schedEl.value) || 1;
     const daysMult = parseFloat(daysEl.value) || 1;
-    const sibMult = sibEl.checked ? 0.9 : 1;
-    const monthly = Math.round((base * schedMult * daysMult * sibMult) / 5) * 5;
+    const billMult = billEl ? (parseFloat(billEl.value) || 1) : 1;
+    const sibMult = sibEl?.checked ? 0.9 : 1;
+    const monthly = Math.round((base * schedMult * daysMult * billMult * sibMult) / 50) * 50;
 
-    totalEl.textContent = `$${monthly.toLocaleString()} / mo`;
+    totalEl.textContent = `₹${monthly.toLocaleString("en-IN")} / mo`;
     const schedLabel = schedEl.options[schedEl.selectedIndex].text.split(" (")[0];
     const daysLabel = daysEl.options[daysEl.selectedIndex].text.split(" (")[0];
-    breakEl.textContent = `Includes ${daysLabel}, ${schedLabel} care${sibEl.checked ? " with 10% sibling discount" : ""}, plus nut-free snacks and enrichment.`;
+    const billNote = billEl && billMult < 1 ? " · Quarterly 5% savings applied" : "";
+    breakEl.textContent = `Includes ${daysLabel}, ${schedLabel} care${sibEl?.checked ? " + 10% sibling discount" : ""}${billNote}, nut-free meals, and enrichment clubs.`;
   }
 
-  [progEl, schedEl, daysEl, sibEl].forEach((el) => el?.addEventListener("change", updateTuition));
+  [progEl, schedEl, daysEl, billEl, sibEl].forEach((el) => el?.addEventListener("change", updateTuition));
   updateTuition();
+
+  // Online Seat Reservation / Application Form
+  const applyForm = document.getElementById("admission-apply-form");
+  applyForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(applyForm);
+    const child = escapeHtml(data.get("childName") || "Little Learner");
+    const parent = escapeHtml(data.get("parentName") || "Parent");
+    const prog = escapeHtml(data.get("program") || "Program");
+    const refId = `BS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    safeStorageSet("brightsteps_last_application", { refId, child, parent, prog });
+    const msgEl = document.getElementById("admission-apply-message");
+    if (msgEl) {
+      msgEl.innerHTML = `Application <strong>#${refId}</strong> saved for <strong>${child}</strong> (${prog}). Our Admissions Desk will reach out to ${parent} shortly!`;
+    }
+    showToast(`Application #${refId} submitted!`);
+    applyForm.reset();
+  });
 
   // Enrollment Checklist
   const checklist = document.getElementById("admissions-checklist");
@@ -866,6 +915,70 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
   });
 })();
 
+// Events: Add-to-Calendar (.ics download)
+document.querySelectorAll(".js-ics-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const title = btn.dataset.title || "BrightSteps Academy Event";
+    const start = btn.dataset.start || "20260116T093000";
+    const end = btn.dataset.end || "20260116T120000";
+    const loc = "24 Sunshine Enclave, Indiranagar, Bengaluru 560038";
+    const ics = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//BrightSteps Academy//Events//EN",
+      "BEGIN:VEVENT",
+      `DTSTART:${start}`,
+      `DTEND:${end}`,
+      `SUMMARY:${title}`,
+      `LOCATION:${loc}`,
+      "DESCRIPTION:BrightSteps Academy Community Event",
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+    const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("Calendar invite (.ics) downloaded!");
+  });
+});
+
+// Curriculum: Menu Diet Filter & Print Schedule
+document.getElementById("menu-diet-filter")?.addEventListener("change", (e) => {
+  const mode = e.target.value;
+  document.querySelectorAll("#kitchen-menu-table tbody tr").forEach((row) => {
+    if (mode === "all") row.style.display = "";
+    else if (mode === "veg") row.style.display = row.dataset.veg === "yes" ? "" : "none";
+    else if (mode === "allergen") row.style.display = row.dataset.allergen === "yes" ? "" : "none";
+  });
+});
+document.querySelector(".js-print-schedule")?.addEventListener("click", () => window.print());
+
+// Home: Virtual Classroom Walkthrough Modal
+document.querySelectorAll(".js-virtual-tour-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    globalModal.open(`
+      <span class="eyebrow"><i class="fa-solid fa-video"></i> 30-Second Virtual Walkthrough</span>
+      <h2 style="margin:8px 0 8px;font:800 30px/1.1 var(--display);">Step inside BrightSteps Academy</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:16px;">Preview our Sunlit Art Atelier, Discovery Homerooms, and Outdoor Courtyard Garden.</p>
+      <div class="photo-trio-grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px;">
+        <div class="photo-trio-card"><img style="height:140px;" src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=700&q=80" alt="Art Atelier"><div class="photo-trio-body" style="padding:12px;"><h3 style="font-size:16px;">Art Atelier</h3><p style="font-size:11.5px;">Watercolors, clay &amp; collage.</p></div></div>
+        <div class="photo-trio-card"><img style="height:140px;" src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=700&q=80" alt="Homeroom"><div class="photo-trio-body" style="padding:12px;"><h3 style="font-size:16px;">Homerooms</h3><p style="font-size:11.5px;">Calm wooden discovery tables.</p></div></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a class="button button-yellow" href="events.html#gallery">Open full-screen photo gallery <i class="fa-solid fa-arrow-right"></i></a>
+        <button class="button button-dark js-virtual-to-tour" type="button">Book an in-person visit</button>
+      </div>
+    `);
+    globalModal.backdrop.querySelector(".js-virtual-to-tour")?.addEventListener("click", openQuickTourModal);
+  });
+});
+
 /* =========================================================
    HOME PAGE: 5-SECOND AGE & TUITION PLANNER
    ========================================================= */
@@ -882,22 +995,22 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
     tiny: {
       meta: "Ratio 1 : 5 · Half or Full Day",
       title: "Tiny Explorers",
-      desc: "Gentle sensory routines, early friendships, and loving care. Full-day plans start at $1,180/mo with meals included."
+      desc: "Gentle sensory routines, early friendships, and loving care. Full-day plans start at ₹12,500/mo with meals included."
     },
     cubs: {
       meta: "Ratio 1 : 6 · Half or Full Day",
       title: "Curious Cubs",
-      desc: "Daily watercolor, clay, and dramatic-play studios for ages 3–4. Full-day plans start at $1,120/mo with meals included."
+      desc: "Daily watercolor, clay, and dramatic-play studios for ages 3–4. Full-day plans start at ₹11,800/mo with meals included."
     },
     rockets: {
       meta: "Ratio 1 : 7 · Full or Extended Day",
       title: "Ready Rockets",
-      desc: "Hands-on STEM projects, phonics games, and garden science for ages 4–5. Full-day plans start at $1,060/mo."
+      desc: "Hands-on STEM projects, phonics games, and garden science for ages 4–5. Full-day plans start at ₹11,200/mo."
     },
     beginnings: {
       meta: "Ratio 1 : 8 · Full or Extended Day",
       title: "Bright Beginnings",
-      desc: "Small-group reading, math ateliers, and joyful kindergarten readiness for ages 5–6. Full-day plans start at $1,040/mo."
+      desc: "Small-group reading, math ateliers, and joyful kindergarten readiness for ages 5–6. Full-day plans start at ₹10,800/mo."
     }
   };
 
@@ -914,13 +1027,14 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
 })();
 
 /* =========================================================
-   STORIES PAGE: SHARE YOUR STORY FORM
+   STORIES PAGE: SHARE YOUR STORY FORM (Persisted in localStorage)
    ========================================================= */
 (function initShareStory() {
   const form = document.getElementById("share-story-form");
   const grid = document.getElementById("stories-grid");
   if (!form || !grid) return;
 
+  const STORAGE_KEY = "brightsteps_custom_stories";
   const LABELS = {
     tiny: "Tiny Explorers",
     cubs: "Curious Cubs",
@@ -928,14 +1042,7 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
     beginnings: "Bright Beginnings"
   };
 
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const data = new FormData(form);
-    const parent = (data.get("parentName") || "").toString().trim();
-    const room = (data.get("classroom") || "tiny").toString();
-    const quote = (data.get("quote") || "").toString().trim();
-    if (!parent || !quote) return;
-
+  function renderStoryCard({ parent, room, quote }) {
     const initials = parent
       .split(/\s+/)
       .slice(0, 2)
@@ -955,8 +1062,25 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
       <i class="fa-solid fa-quote-right quote-watermark"></i>
     `;
     grid.prepend(card);
+  }
+
+  const savedStories = safeStorageGet(STORAGE_KEY, []);
+  savedStories.forEach(renderStoryCard);
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const parent = (data.get("parentName") || "").toString().trim();
+    const room = (data.get("classroom") || "tiny").toString();
+    const quote = (data.get("quote") || "").toString().trim();
+    if (!parent || !quote) return;
+
+    const entry = { parent, room, quote };
+    savedStories.push(entry);
+    safeStorageSet(STORAGE_KEY, savedStories);
+    renderStoryCard(entry);
     form.reset();
-    showToast("Thank you! Your story has been added to the wall.");
+    showToast("Thank you! Your story is saved to the wall.");
   });
 })();
 
@@ -1008,13 +1132,25 @@ document.querySelectorAll("[data-filter-group]").forEach((pill) => {
   });
 
   document.querySelector(".js-copy-address")?.addEventListener("click", async () => {
-    const addr = "24 Sunshine Lane, Your City, ST 12345";
+    const addr = "24 Sunshine Enclave, Indiranagar, Bengaluru 560038";
     try {
       await navigator.clipboard.writeText(addr);
       showToast("Campus address copied to clipboard!");
     } catch {
-      showToast("24 Sunshine Lane, Your City, ST 12345");
+      showToast(addr);
     }
+  });
+
+  // Contact Page: WhatsApp Quick Message Builder
+  const waForm = document.getElementById("wa-builder-form");
+  waForm?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = new FormData(waForm);
+    const name = (data.get("parentName") || "Parent").toString().trim();
+    const age = (data.get("childAge") || "3").toString().trim();
+    const prog = (data.get("program") || "Curious Cubs").toString().trim();
+    const msg = `Hi BrightSteps Academy! I am ${name}, looking for ${prog} for my ${age}-year-old child. Please share tour slots and fee details.`;
+    window.open(`https://wa.me/919192000000?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
   });
 })();
 

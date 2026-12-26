@@ -127,7 +127,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .main-nav {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.2vw, 32px);
+  gap: clamp(12px, 1.7vw, 26px);
 }
 .nav-link {
   position: relative;
@@ -138,6 +138,7 @@ h1, h2, h3, h4, p { margin-top: 0; }
   font-weight: 800;
   padding: 8px 2px;
   color: var(--ink);
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 .nav-link::after {
@@ -2803,4 +2804,88 @@ h2 em {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Additional UI Enhancements */
+.gallery-item.is-hidden { display: none; }
+
+.photo-trio-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.photo-trio-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.photo-trio-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+.photo-trio-body { padding: 20px; }
+.photo-trio-body h3 { margin: 0 0 6px; font: 800 20px var(--display); }
+.photo-trio-body p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+.search-bar-inline {
+  position: relative;
+  max-width: 340px;
+  width: 100%;
+}
+.search-bar-inline i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  font-size: 13px;
+}
+.search-bar-inline input {
+  width: 100%;
+  padding: 11px 14px 11px 38px;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  outline: 0;
+}
+.search-bar-inline input:focus {
+  border-color: var(--yellow-deep);
+  box-shadow: 0 0 0 3px rgba(255, 212, 59, 0.25);
+}
+
+.award-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding: 26px 0;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.award-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  background: #fff;
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 900;
+  box-shadow: var(--shadow-sm);
+}
+.award-pill i { color: #e2ad00; font-size: 15px; }
+
+@media (max-width: 900px) {
+  .photo-trio-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .site-header, .floating-actions, .site-footer, .page-hero, .filter-pills { display: none !important; }
+  .schedule-board { grid-template-columns: 1fr 1fr !important; }
 }
